@@ -1,0 +1,133 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+:root{--bg:#050816;--card:#0f1636;--line:#232d5e;--text:#f1f3fc;--muted:#a9b2d8;--c1:#29c3ff;--c2:#c64bff;--grad:linear-gradient(115deg,#29c3ff,#8d6bff 50%,#e04bd8)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);font-family:Poppins,sans-serif;color:var(--text)}
+#s{position:relative;overflow:hidden;background:var(--bg)}
+.glow{position:absolute;border-radius:50%;filter:blur(110px)}
+.abs{position:absolute}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h1{font-weight:700;font-size:96px;line-height:1.04;letter-spacing:-2px}
+.h2{font-weight:700;font-size:72px;line-height:1.08;letter-spacing:-1.2px}
+.h3{font-weight:700;font-size:54px;line-height:1.12;letter-spacing:-.6px}
+.p{font-size:40px;line-height:1.38;color:var(--muted)}
+.pad{position:absolute;left:84px;right:84px}
+.foot{position:absolute;left:84px;right:84px;bottom:64px;display:flex;align-items:center;justify-content:space-between}
+.foot .b{display:flex;align-items:center;gap:20px;font-weight:700;font-size:38px}
+.foot img{width:76px;height:76px;border-radius:20px}
+.foot .g{font-size:28px;font-weight:600;padding:14px 28px;border-radius:999px;border:2px solid #6b5cff;color:#cfc8ff}
+.tag{display:inline-block;font-size:28px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--c1)}
+.phone{position:absolute;border-radius:64px;background:#0b1130;padding:16px;box-shadow:0 50px 110px rgba(0,0,0,.65),0 0 0 3px #2b3670 inset,0 0 90px rgba(140,90,255,.25)}
+.phone .scr{width:100%;height:100%;border-radius:50px;overflow:hidden;background:#fff}
+.phone .scr img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.card{position:absolute;background:var(--card);border:2px solid var(--line);border-radius:44px}
+.opt{display:flex;align-items:center;gap:30px;background:var(--card);border:2px solid var(--line);border-radius:30px;padding:30px 40px;font-size:44px;font-weight:600;margin-bottom:26px}
+.opt i{font-style:normal;width:70px;height:70px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff;flex:0 0 70px}
+.num{font-weight:700;font-size:200px;line-height:1}
+.chk{display:flex;gap:30px;align-items:flex-start;font-size:46px;line-height:1.3;font-weight:600;margin-bottom:40px}
+.chk i{flex:0 0 72px;height:72px;border-radius:22px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:44px;color:#fff;font-weight:700}
+.chk small{display:block;font-size:34px;color:var(--muted);font-weight:400;margin-top:6px}
+.dots{position:absolute;bottom:170px;left:0;right:0;display:flex;justify-content:center;gap:16px}
+.dots span{width:18px;height:18px;border-radius:50%;background:#2b3670}.dots span.on{background:var(--c1)}
+.sticker{position:absolute;left:140px;right:140px;height:330px;border:4px dashed #3b4785;border-radius:44px;display:flex;align-items:center;justify-content:center;font-size:32px;color:#5d6aa8;text-align:center}
+.plan{position:absolute;left:84px;right:84px;top:300px;border-radius:50px;background:var(--card);border:3px solid var(--line);padding:64px}
+.plan li{list-style:none;font-size:42px;line-height:1.3;margin-bottom:30px;padding-left:66px;position:relative}
+.plan li:before{content:'✓';position:absolute;left:0;top:-2px;color:var(--c1);font-weight:700;font-size:46px}
+.price{font-size:120px;font-weight:700;letter-spacing:-3px}
+.price small{font-size:44px;color:var(--muted);font-weight:500;letter-spacing:0}
+.laptop{position:absolute}
+.laptop .lid{background:#0b1130;border-radius:30px 30px 0 0;padding:20px 20px 26px;box-shadow:0 0 0 3px #2b3670 inset,0 60px 120px rgba(0,0,0,.6)}
+.laptop .lid img{width:100%;display:block;border-radius:8px}
+.laptop .base{height:38px;background:linear-gradient(#2b3670,#141c44);border-radius:0 0 44px 44px;margin:0 -60px}
+.snow{position:absolute;border-radius:50%;background:#fff}
+.bubble{position:absolute;max-width:640px;padding:26px 34px;border-radius:34px;font-size:36px;line-height:1.32;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.bubble.l{background:#1d2547;color:#e8ebf8;border-bottom-left-radius:10px}
+.bubble.r{background:#2c3f7a;color:#fff;border-bottom-right-radius:10px}
+.sticky{position:absolute;width:330px;padding:34px;background:#ffe680;color:#3b3000;font-size:34px;line-height:1.3;font-family:'Segoe Print','Comic Sans MS',cursive;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.notif{position:absolute;background:#eef0f8;color:#1b1f2e;border-radius:44px;padding:36px 42px;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+</style></head><body><div id="s"></div>
+<script>
+const S=document.getElementById('s');
+const glow=(v=0)=>`<div class="glow" style="width:900px;height:900px;background:#29c3ff;opacity:.26;left:${-380+v*40}px;top:${-260+v*30}px"></div>
+<div class="glow" style="width:1000px;height:1000px;background:#c64bff;opacity:.24;right:-460px;bottom:${-300+v*40}px"></div>`;
+const foot=(cta='Free on Google Play')=>`<div class="foot"><div class="b"><img src="img/logo.png">ShowFee</div><div class="g">${cta}</div></div>`;
+const phone=(src,x,y,w,extra='')=>`<div class="phone" style="left:${x}px;top:${y}px;width:${w}px;height:${Math.round(w*2.16)}px;${extra}"><div class="scr"><img src="img/${src}"></div></div>`;
+const dots=(n,i)=>`<div class="dots">${Array.from({length:n},(_,k)=>`<span class="${k==i?'on':''}"></span>`).join('')}</div>`;
+const snow=(n=60,h=1350)=>{let s='',r=7;for(let i=0;i<n;i++){r=(r*9301+49297)%233280;const x=r/233280*1080;r=(r*9301+49297)%233280;const y=r/233280*h;r=(r*9301+49297)%233280;const z=4+r/233280*10;s+=`<div class="snow" style="left:${x}px;top:${y}px;width:${z}px;height:${z}px;opacity:${.25+z/25}"></div>`}return s};
+const P=(h)=>({w:1080,h:1350,html:h}); const ST=(h)=>({w:1080,h:1920,html:h});
+const SC={
+// ---------- WEEK 1 ----------
+'w1-tue-poll':P(glow()+`<div class="pad" style="top:130px"><span class="tag">December question</span>
+ <div class="h2" style="margin-top:26px">How many bookings are you <span class="grad">juggling this month?</span></div></div>
+ <div class="pad" style="top:560px">${['1–5','6–10','10+','I\'ve lost count 😅'].map((o,i)=>`<div class="opt"><i>${'ABCD'[i]}</i>${o}</div>`).join('')}</div>`+foot('Answer in the comments')),
+'w1-thu-c1':P(glow()+`<div class="pad" style="top:400px"><div class="num grad">3</div><div class="h1" style="margin-top:10px">signs you need <span class="grad">ShowFee</span></div>
+ <div class="p" style="margin-top:40px">Be honest. How many of these are you?</div><div class="p" style="margin-top:60px;color:var(--text);font-weight:600">Swipe →</div></div>`+dots(4,0)+foot()),
+'w1-thu-c2':P(glow(1)+`<div class="pad" style="top:110px"><span class="tag">Sign 1</span><div class="h3" style="margin-top:20px">You've forgotten to <span class="grad">invoice someone.</span></div></div>`+
+ phone('mk-booking-4c.png',225,380,630,'height:900px;border-bottom-left-radius:0;border-bottom-right-radius:0')+`<div class="abs" style="left:0;right:0;bottom:0;height:230px;background:linear-gradient(transparent,var(--bg) 65%)"></div>`+dots(4,1)+foot('Invoice in one tap')),
+'w1-thu-c3':P(glow(2)+`<div class="pad" style="top:110px"><span class="tag">Sign 2</span><div class="h3" style="margin-top:20px">You're not sure <span class="grad">who has paid.</span></div></div>`+
+ phone('mk-home-unpaid.png',225,380,630,'height:900px;border-bottom-left-radius:0;border-bottom-right-radius:0')+`<div class="abs" style="left:0;right:0;bottom:0;height:230px;background:linear-gradient(transparent,var(--bg) 65%)"></div>`+dots(4,2)+foot('See who owes you')),
+'w1-thu-c4':P(glow(3)+`<div class="pad" style="top:110px"><span class="tag">Sign 3</span><div class="h3" style="margin-top:20px">Your bookings live in <span class="grad">chats and notes.</span></div></div>`+
+ phone('mk-calendar.png',225,380,630,'height:900px;border-bottom-left-radius:0;border-bottom-right-radius:0')+`<div class="abs" style="left:0;right:0;bottom:0;height:230px;background:linear-gradient(transparent,var(--bg) 65%)"></div>`+dots(4,3)+foot('Follow @showfee')),
+'w1-fri-post':P(glow()+`<div class="pad" style="top:110px"><div class="h3">The first thing you see: <span class="grad">what you're still owed.</span></div></div>`+
+ phone('mk-home-unpaid.png',210,360,660,'height:1000px;border-bottom-left-radius:0;border-bottom-right-radius:0')+`<div class="abs" style="left:0;right:0;bottom:0;height:260px;background:linear-gradient(transparent,var(--bg) 60%)"></div>`+foot('Link in bio')),
+'w1-story-mon':ST(glow()+`<div class="pad" style="top:330px;text-align:center"><span class="tag">Quick question</span><div class="h2" style="margin-top:30px">What's the hardest part of <span class="grad">getting paid?</span></div></div>
+ <div class="sticker" style="top:900px">Add a Question sticker here</div>`+foot('@showfee')),
+'w1-story-wed':ST(glow(2)+`<div class="pad" style="top:300px;text-align:center"><span class="tag">This or that</span><div class="h2" style="margin-top:30px">How do your clients <span class="grad">pay you?</span></div></div>
+ <div class="abs" style="left:84px;right:84px;top:820px;display:flex;gap:40px">${['💶<br>Cash','🏦<br>Bank transfer'].map(o=>`<div class="card" style="position:relative;flex:1;height:420px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:58px;font-weight:700;line-height:1.4">${o}</div>`).join('')}</div>
+ <div class="sticker" style="top:1340px;height:200px">Add a Poll sticker here</div>`+foot('@showfee')),
+// ---------- WEEK 2 ----------
+'w2-tue-tip':P(glow()+`<div class="pad" style="top:150px"><span class="tag">Getting-paid tip</span><div class="h1" style="margin-top:24px">The <span class="grad">7-day</span> rule</div></div>
+ <div class="pad" style="top:560px"><div class="p" style="color:var(--text);font-size:46px">If a client hasn't paid <b>7 days</b> after the due date, send <b>one</b> friendly reminder with the invoice attached.</div>
+ <div class="p" style="margin-top:44px">ShowFee writes the reminder for you – one tap.</div></div>`+foot('Save this for later')),
+'w2-thu-invoice':P(glow(1)+`<div class="pad" style="top:110px"><div class="h3">Extras and VAT, <span class="grad">right on the invoice.</span></div></div>
+ <div class="abs" style="left:150px;top:390px;width:780px;height:780px;overflow:hidden;border-radius:18px;box-shadow:0 50px 110px rgba(0,0,0,.6);transform:rotate(-2deg)"><img src="img/mk-invoice-vat.png" style="width:100%;display:block"></div>`+
+ `<div class="abs" style="left:0;right:0;bottom:0;height:200px;background:linear-gradient(transparent,var(--bg) 70%)"></div>`+foot('VAT on top or included')),
+'w2-sun-c1':P(glow()+`<div class="pad" style="top:400px"><div style="font-size:120px">🎄</div><div class="h1" style="margin-top:20px">Your pre-<span class="grad">Christmas</span> checklist</div>
+ <div class="p" style="margin-top:36px">For anyone who gets booked and paid.</div><div class="p" style="margin-top:60px;color:var(--text);font-weight:600">Swipe →</div></div>`+snow(40)+dots(5,0)+foot()),
+...Object.fromEntries([['Invoice every December booking','Before you forget who and how much.'],['Chase anything overdue','One friendly reminder, invoice attached.'],['Note your January dates','Clients book over the holidays.'],['Log expenses, then take a proper break','You have earned it.']].map(([a,b],i)=>[`w2-sun-c${i+2}`,P(glow(i+1)+snow(25)+`<div class="pad" style="top:360px"><div class="num grad" style="font-size:280px">${i+1}</div><div class="chk" style="margin-top:50px;font-size:64px"><i style="flex:0 0 96px;height:96px;font-size:58px">✓</i><div>${a}<small style="font-size:42px;margin-top:12px">${b}</small></div></div></div>`+dots(5,i+1)+foot(i==3?'Save & share':'Free on Google Play'))])),
+'w2-story-mon':ST(glow()+snow(50,1920)+`<div class="pad" style="top:360px;text-align:center"><div style="font-size:120px">⏳</div><div class="h2" style="margin-top:20px">Days left to <span class="grad">get paid</span> before Christmas</div></div>
+ <div class="sticker" style="top:1000px">Add a Countdown sticker here<br>(25 December)</div>`+foot('@showfee')),
+'w2-story-wed':ST(glow(1)+`<div class="pad" style="top:340px;text-align:center"><span class="tag">Quiz</span><div class="h2" style="margin-top:30px">How long do most clients <span class="grad">take to pay?</span></div></div>
+ <div class="sticker" style="top:960px">Add a Quiz sticker here<br>(same day · 1 week · 2 weeks · a month+)</div>`+foot('@showfee')),
+// ---------- WEEK 3 ----------
+'w3-tue-request':P(glow()+`<div class="pad" style="top:100px"><div class="h3">The best notification <span class="grad">of the holidays.</span></div></div>`+
+ phone('req-16.5.png',270,470,540,'height:880px;border-bottom-left-radius:0;border-bottom-right-radius:0;filter:brightness(.9)')+`<div class="abs" style="left:0;right:0;bottom:0;height:240px;background:linear-gradient(transparent,var(--bg) 65%)"></div>
+ <div class="notif" style="left:110px;right:110px;top:350px"><div style="display:flex;align-items:center;gap:22px;font-size:30px;color:#555b70"><img src="img/logo.png" style="width:56px;height:56px;border-radius:50%">ShowFee · now</div>
+ <div style="font-size:40px;font-weight:600;margin-top:16px">New booking request</div><div style="font-size:34px;color:#555b70;margin-top:4px">Paul Grech · Birthday party</div></div>`+foot('Pro: your own booking link')),
+'w3-thu-xmas':P(`<div class="abs" style="inset:0;background:radial-gradient(circle at 50% 42%,#1b1f5a,#050816 70%)"></div>`+glow()+snow(90)+
+ `<div class="abs" style="left:0;right:0;top:150px;text-align:center"><img src="img/logo.png" style="width:560px;height:560px;border-radius:50%;box-shadow:0 0 120px rgba(200,75,255,.45),0 0 60px rgba(41,195,255,.35)"></div>
+ 
+ <div class="pad" style="top:780px;text-align:center"><div class="h1"><span class="grad">Merry Christmas</span></div><div class="p" style="margin-top:24px">To everyone who performed, photographed, styled, trained and worked this season: you've earned the rest.</div></div>`+foot('From all of us at ShowFee')),
+'w3-story-thu':ST(`<div class="abs" style="inset:0;background:radial-gradient(circle at 50% 38%,#1b1f5a,#050816 70%)"></div>`+glow()+snow(120,1920)+
+ `<div class="abs" style="left:0;right:0;top:330px;text-align:center"><img src="img/logo.png" style="width:640px;height:640px;border-radius:50%;box-shadow:0 0 140px rgba(200,75,255,.45)"></div>
+ <div class="pad" style="top:1090px;text-align:center"><div class="h1"><span class="grad">Merry Christmas</span></div><div class="p" style="margin-top:24px">Enjoy the rest – your bookings are safe.</div></div>`+foot('@showfee')),
+'w3-sat-dash':P(glow()+`<div class="pad" style="top:110px"><div class="h3">Prefer a big screen? <span class="grad">Your web dashboard.</span></div><div class="p" style="margin-top:20px">Bookings, calendar, clients and money on any computer. Free on every plan.</div></div>
+ <div class="laptop" style="left:70px;top:560px;width:940px"><div class="lid"><img src="img/dash-overview.png"></div><div class="base"></div></div>`+foot('showfee.app/dashboard')),
+'w3-sun-c1':P(glow()+`<div class="pad" style="top:400px"><div class="h1">How was your <span class="grad">2026?</span></div><div class="p" style="margin-top:36px">Your year in numbers – it's all in ShowFee's Money screen.</div><div class="p" style="margin-top:60px;color:var(--text);font-weight:600">Swipe →</div></div>`+dots(4,0)+foot()),
+'w3-sun-c2':P(glow(1)+`<div class="pad" style="top:110px"><span class="tag">Your year</span><div class="h3" style="margin-top:20px">What you earned, <span class="grad">month by month.</span></div></div>`+
+ phone('mk-money.png',225,380,630,'height:900px;border-bottom-left-radius:0;border-bottom-right-radius:0')+`<div class="abs" style="left:0;right:0;bottom:0;height:230px;background:linear-gradient(transparent,var(--bg) 65%)"></div>`+dots(4,1)+foot()),
+'w3-sun-c3':P(glow(2)+`<div class="pad" style="top:200px"><span class="tag">Fill in yours</span><div class="h2" style="margin-top:20px">My 2026</div></div>
+ <div class="pad" style="top:480px">${['Bookings','Best month','Top client','Most fun booking'].map(l=>`<div class="opt" style="justify-content:space-between">${l}<span style="flex:0 0 300px;border-bottom:3px dashed #3b4785;height:50px"></span></div>`).join('')}</div>`+dots(4,2)+foot('Screenshot & share')),
+'w3-sun-c4':P(glow(3)+`<div class="pad" style="top:360px;text-align:center"><div class="h2">Share your <span class="grad">best month</span> in the comments 👇</div><div class="p" style="margin-top:40px">And follow @showfee for more in 2027.</div></div>`+dots(4,3)+foot()),
+'w3-story-mon':ST(glow()+snow(40,1920)+`<div class="pad" style="top:380px;text-align:center"><div style="font-size:130px">🙋</div><div class="h2" style="margin-top:20px">Working over <span class="grad">Christmas?</span></div></div>
+ <div class="sticker" style="top:1000px">Add a Poll sticker here<br>(Yes, fully booked · Some days · Day off!)</div>`+foot('@showfee')),
+// ---------- WEEK 4 ----------
+'w4-tue-c1':P(glow()+`<div class="pad" style="top:400px"><div class="h1">Which ShowFee fits <span class="grad">your 2027?</span></div><div class="p" style="margin-top:36px">Three plans. Start free.</div><div class="p" style="margin-top:60px;color:var(--text);font-weight:600">Swipe →</div></div>`+dots(4,0)+foot()),
+'w4-tue-c2':P(glow(1)+`<div class="pad" style="top:130px"><span class="tag">Plan 1</span><div class="h2" style="margin-top:14px">Free</div></div><div class="plan"><div class="price">€0 <small>forever</small></div><ul style="margin-top:40px"><li>Up to 5 bookings a month</li><li>PDF invoices with your logo</li><li>Reminders and pay links</li><li>Extras and VAT on the bill</li><li>Web dashboard</li></ul></div>`+dots(4,1)+foot()),
+'w4-tue-c3':P(glow(2)+`<div class="pad" style="top:130px"><span class="tag" style="color:#a99cff">Plan 2</span><div class="h2" style="margin-top:14px">ShowFee <span class="grad">Pro</span></div></div><div class="plan" style="border-color:#7c6bff"><div class="price">€9.99<small>/month</small></div><div class="p" style="font-size:34px">or €107.99 a year – save 10%</div><ul style="margin-top:40px"><li>Everything in Free</li><li>Unlimited bookings</li><li>Your own booking link</li><li>A notification for every request</li></ul></div>`+dots(4,2)+foot('1 month free')),
+'w4-tue-c4':P(glow(3)+`<div class="pad" style="top:130px"><span class="tag" style="color:#e07bff">Plan 3</span><div class="h2" style="margin-top:14px">ShowFee <span class="grad">Business</span></div></div><div class="plan" style="border-color:#c64bff"><div class="price">€19.99<small>/month</small></div><div class="p" style="font-size:34px">or €215.99 a year – save 10%</div><ul style="margin-top:40px"><li>Everything in Pro</li><li>Contracts signed online</li><li>Your logo and colour</li><li>Your own web address</li></ul></div>
+ <div class="abs" style="left:84px;right:84px;top:1110px;font-size:26px;color:#7d87b6;text-align:center">Prices for Malta, incl. VAT. Google Play shows the price in your country.</div>`+dots(4,3)+foot('1 month free')),
+'w4-thu-nye':P(`<div class="abs" style="inset:0;background:radial-gradient(circle at 50% 40%,#22155a,#050816 70%)"></div>`+glow()+
+ Array.from({length:70},(_,i)=>{const a=i*137.5%360,d=200+(i*53%260),x=540+Math.cos(a*Math.PI/180)*d,y=470+Math.sin(a*Math.PI/180)*d*.8;return `<div class="snow" style="left:${x}px;top:${y}px;width:${6+i%9}px;height:${6+i%9}px;background:${['#29c3ff','#c64bff','#ffd36b','#fff'][i%4]};opacity:.85"></div>`}).join('')+
+ `<div class="abs" style="left:0;right:0;top:230px;text-align:center"><img src="img/logo.png" style="width:420px;height:420px;border-radius:50%;box-shadow:0 0 120px rgba(200,75,255,.45)"></div>
+ <div class="pad" style="top:760px;text-align:center"><div class="h2">Thank you for <span class="grad">2026</span> 🎉</div><div class="p" style="margin-top:24px">Here's to a 2027 full of bookings – and getting paid for every one of them.</div></div>`+foot('Happy New Year')),
+'w4-sun-challenge':P(glow()+`<div class="pad" style="top:150px"><span class="tag">January challenge</span><div class="h1" style="margin-top:20px">The <span class="grad">30-day</span> ShowFee challenge</div></div>
+ <div class="pad" style="top:640px"><div class="chk"><i>1</i><div>Log every booking the day it's agreed<small>For 30 days, starting today.</small></div></div><div class="chk"><i>2</i><div>Comment "IN" below<small>We'll check in with you at the end of January.</small></div></div></div>`+foot('Pro & Business: 1 month free')),
+'w4-story-mon':ST(glow()+`<div class="pad" style="top:360px;text-align:center"><span class="tag">Your 2027 goal</span><div class="h2" style="margin-top:30px">More bookings – or <span class="grad">getting paid faster?</span></div></div>
+ <div class="sticker" style="top:1000px">Add a Poll sticker here</div>`+foot('@showfee')),
+'w4-story-thu':ST(`<div class="abs" style="inset:0;background:radial-gradient(circle at 50% 38%,#22155a,#050816 70%)"></div>`+glow()+`<div class="pad" style="top:380px;text-align:center"><div style="font-size:130px">🥂</div><div class="h2" style="margin-top:20px">Counting down to <span class="grad">2027</span></div></div>
+ <div class="sticker" style="top:1000px">Add a Countdown sticker here<br>(1 January, 00:00)</div>`+foot('@showfee')),
+};
+window.NAMES=Object.keys(SC);
+window.show=(n)=>{const s=SC[n];S.style.width=s.w+'px';S.style.height=s.h+'px';S.innerHTML=s.html;return [s.w,s.h]};
+</script></body></html>

@@ -1,0 +1,9 @@
+# ShowFee 4-week campaign (7 Dec 2026 – 3 Jan 2027)
+
+Source for the campaign images and reels.
+
+- `posts.html` – every feed image, carousel slide and Story background (rendered by `rposts.js` to 1080x1350 / 1080x1920 PNG).
+- `reels.html` – the 7 silent reels (rendered frame by frame by `rreels.js` to 1080x1920 MP4).
+- App screens and screen recordings come from `.github/uitest/quick.sh` on this branch (run the full-test workflow with QUICK present);
+  `squeeze.py` shortens long still moments in the recordings; `web.js` captures the website's demo booking page and dashboard.
+- `img/` and `frames/` are not stored here (large); recreate them by re-running the capture.
