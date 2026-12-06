@@ -5,6 +5,11 @@ source <(sed -n '1,45p' .github/uitest/full.sh)
 rec() { adb shell rm -f /sdcard/$1.mp4; (adb shell screenrecord --bit-rate 12000000 /sdcard/$1.mp4 &) ; sleep 2; RECN=$1; }
 stop() { sleep 2; adb shell pkill -INT screenrecord; sleep 3; adb pull /sdcard/$RECN.mp4 $OUT/$RECN.mp4 > /dev/null 2>&1 && echo "saved $RECN" >> $R || echo "MISSING $RECN" >> $R; }
 slow() { sleep ${1:-1.2}; }
+# The emulator's own launcher sometimes shows "isn't responding": tap Wait so it never covers the app
+nodialog() { for i in 1 2 3; do if $UI has "isn't responding" > /dev/null; then $UI tap "=Wait" > /dev/null; sleep 1.5; else return; fi; done; }
+eval "$(declare -f shot | sed '1s/shot/shot_raw/')"; shot() { nodialog; shot_raw "$@"; }
+eval "$(declare -f rec | sed '1s/rec/rec_raw/')"; rec() { nodialog; rec_raw "$@"; }
+sleep 20; nodialog
 # Clean status bar: 09:30, full battery and signal, no notification icons
 adb shell settings put global sysui_demo_allowed 1
 demo() { adb shell am broadcast -a com.android.systemui.demo -e command "$@" > /dev/null; }
@@ -44,7 +49,7 @@ adb pull "/sdcard/Android/data/$PKG/files/invoice-11.pdf" $OUT/mk-invoice.pdf > 
 section "Recording: paid in full"
 gig 3
 rec rec-paid
-slow 1.5; $UI tap "Paid in full" -4 > /dev/null; slow 2.5
+slow 1.5; nodialog; $UI tap "Paid in full" -4 > /dev/null; slow 2.5
 main --es page gigs --es gigsTab unpaid; slow 2.5
 stop
 check "Paid in full worked" "Fully paid" 0 || true
