@@ -467,14 +467,14 @@ public class DemoSeeder extends BroadcastReceiver {
                 // A calendar on the test phone (no Google account there), like the user's own calendar
                 android.net.Uri u = android.provider.CalendarContract.Calendars.CONTENT_URI.buildUpon()
                         .appendQueryParameter(android.provider.CalendarContract.CALLER_IS_SYNCADAPTER, "true")
-                        .appendQueryParameter(android.provider.CalendarContract.Calendars.ACCOUNT_NAME, "Test")
+                        .appendQueryParameter(android.provider.CalendarContract.Calendars.ACCOUNT_NAME, "maria.borg@gmail.com")
                         .appendQueryParameter(android.provider.CalendarContract.Calendars.ACCOUNT_TYPE,
                                 android.provider.CalendarContract.ACCOUNT_TYPE_LOCAL).build();
                 android.content.ContentValues v = new android.content.ContentValues();
-                v.put(android.provider.CalendarContract.Calendars.ACCOUNT_NAME, "Test");
+                v.put(android.provider.CalendarContract.Calendars.ACCOUNT_NAME, "maria.borg@gmail.com");
                 v.put(android.provider.CalendarContract.Calendars.ACCOUNT_TYPE, android.provider.CalendarContract.ACCOUNT_TYPE_LOCAL);
-                v.put(android.provider.CalendarContract.Calendars.NAME, "Test calendar");
-                v.put(android.provider.CalendarContract.Calendars.CALENDAR_DISPLAY_NAME, "Test calendar");
+                v.put(android.provider.CalendarContract.Calendars.NAME, "Maria Borg");
+                v.put(android.provider.CalendarContract.Calendars.CALENDAR_DISPLAY_NAME, "Maria Borg");
                 v.put(android.provider.CalendarContract.Calendars.CALENDAR_COLOR, 0xff3949ab);
                 v.put(android.provider.CalendarContract.Calendars.CALENDAR_ACCESS_LEVEL,
                         android.provider.CalendarContract.Calendars.CAL_ACCESS_OWNER);
