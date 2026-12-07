@@ -1,0 +1,96 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+:root{--bg:#050816;--card:#0f1636;--line:#232d5e;--text:#f1f3fc;--muted:#a9b2d8;--c1:#29c3ff;--grad:linear-gradient(115deg,#29c3ff,#8d6bff 50%,#e04bd8)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:Poppins,sans-serif;color:var(--text)}
+#s{position:absolute;inset:0;overflow:hidden}
+.glow{position:absolute;border-radius:50%;filter:blur(120px)}
+.abs{position:absolute}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h1{font-weight:700;font-size:100px;line-height:1.05;letter-spacing:-2px}
+.h2{font-weight:700;font-size:76px;line-height:1.1;letter-spacing:-1.2px}
+.p{font-size:44px;line-height:1.36;color:var(--muted)}
+.cap{position:absolute;left:80px;right:80px;text-align:center}
+.phone{position:absolute;border-radius:70px;background:#0b1130;padding:18px;box-shadow:0 60px 120px rgba(0,0,0,.65),0 0 0 3px #2b3670 inset,0 0 90px rgba(140,90,255,.25)}
+.phone .scr{width:100%;height:100%;border-radius:54px;overflow:hidden;background:#fff}
+.phone .scr img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.pill{display:inline-block;padding:24px 56px;border-radius:999px;font-weight:700;font-size:46px;background:var(--grad);color:#fff}
+.bubble{position:absolute;padding:26px 34px;border-radius:34px;font-size:38px;line-height:1.3;box-shadow:0 18px 40px rgba(0,0,0,.35);background:#1d2547;color:#e8ebf8}
+.sticky{position:absolute;width:360px;padding:34px;background:#ffe680;color:#3b3000;font-size:38px;line-height:1.3;font-family:'Comic Sans MS',cursive;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.plan{position:absolute;left:90px;right:90px;border-radius:54px;background:var(--card);border:3px solid var(--line);padding:70px}
+.plan li{list-style:none;font-size:46px;line-height:1.3;margin-bottom:32px;padding-left:70px;position:relative}
+.plan li:before{content:'✓';position:absolute;left:0;color:var(--c1);font-weight:700}
+.price{font-size:130px;font-weight:700;letter-spacing:-3px}.price small{font-size:48px;color:var(--muted);font-weight:500;letter-spacing:0}
+.notif{position:absolute;left:90px;right:90px;background:#eef0f8;color:#1b1f2e;border-radius:48px;padding:40px 46px;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.tagl{font-size:32px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--c1)}
+.wm{position:absolute;left:0;right:0;bottom:70px;display:flex;justify-content:center;align-items:center;gap:18px;font-weight:700;font-size:36px;opacity:.9}
+.wm img{width:64px;height:64px;border-radius:50%}
+</style></head><body><div id="s"></div>
+<script>
+const S=document.getElementById('s');
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));const ease=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const ap=(t,t0,d=.6,dy=60)=>{const k=ease((t-t0)/d);return `opacity:${k};transform:translateY(${(1-k)*dy}px);`};
+const out=(t,t1,d=.4)=>t>t1?`opacity:${1-ease((t-t1)/d)};`:'';
+const pop=(t,t0,d=.5)=>{const k=ease((t-t0)/d);return `opacity:${k};transform:scale(${.85+.15*k});`};
+const glow=t=>`<div class="glow" style="width:950px;height:950px;background:#29c3ff;opacity:.26;left:${-330+60*Math.sin(t/3)}px;top:${-220+40*Math.cos(t/4)}px"></div>
+<div class="glow" style="width:1050px;height:1050px;background:#c64bff;opacity:.25;right:${-440+50*Math.cos(t/3.5)}px;bottom:${-280+50*Math.sin(t/4)}px"></div>`;
+const wm=()=>`<div class="wm"><img src="img/logo.png">ShowFee</div>`;
+const REC=window.REC||{};
+// a phone that plays a screen recording (frames/<name>/%04d.jpg at 30 fps) or shows a still
+const phone=(t,t0,x,y,w,src,extra='')=>{const k=ease((t-t0)/.8);
+  return `<div class="phone" style="left:${x}px;top:${y+(1-k)*240}px;width:${w}px;height:${Math.round(w*2.22)}px;opacity:${k};${extra}"><div class="scr"><img src="${src}"></div></div>`};
+const recsrc=(name,t,t0,speed=1)=>{const n=REC[name]||1;const f=cl(Math.floor((t-t0)*30*speed),0,n-1)+1;return `frames/${name}/${String(f).padStart(4,'0')}.jpg`};
+const recdur=(name,speed=1)=>(REC[name]||30)/30/speed;
+const endcard=(t,line='Free on Google Play')=>glow(t)+`<div class="cap" style="top:420px;${pop(t,.1,.7)}"><img src="img/logo.png" style="width:420px;height:420px;border-radius:50%;box-shadow:0 0 120px rgba(200,75,255,.45)"></div>
+ <div class="cap" style="top:960px;${ap(t,.5)}"><div class="h2">Bookings, invoices <span class="grad">& payments</span></div><div class="p" style="margin-top:18px">You always know who still owes you.</div></div>
+ <div class="cap" style="top:1300px;${ap(t,.9)}"><span class="pill">${line}</span></div>
+ <div class="cap" style="top:1480px;${ap(t,1.2)}"><div class="p" style="color:var(--text)">showfee.app · @showfee</div></div>`;
+
+const BT=.5, DROP=4;
+const beat=t=>t<DROP?0:Math.exp(-((t-DROP)%BT)*9);           // 1 on each beat, decays
+const bump=(t,a=.025)=>`transform:scale(${1+a*beat(t)});`;
+const flash=t=>`<div class="abs" style="inset:0;background:#fff;opacity:${t>=DROP&&t<DROP+.25?(1-(t-DROP)/.25)*.55:0}"></div>`;
+const word=(t,t0,txt,size=170)=>{const k=ease((t-t0)/.18);return `<div class="cap" style="top:${780-size*.3}px;opacity:${k};transform:scale(${1.35-.35*k})"><div style="font-weight:800;font-size:${size}px;letter-spacing:-6px;line-height:1">${txt}</div></div>`};
+const chip=(t,t0,txt)=>`<div style="padding:22px 40px;border-radius:999px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.22);font-size:38px;font-weight:600;backdrop-filter:blur(8px);${pop(t,t0,.35)}">${txt}</div>`;
+const grid=t=>`<div class="abs" style="inset:-200px;background-image:linear-gradient(rgba(255,255,255,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.05) 2px,transparent 2px);background-size:120px 120px;transform:perspective(900px) rotateX(55deg) translateY(${(t*60)%120}px);top:900px;opacity:.6"></div>`;
+const R={
+'welcome':{d:30,f:t=>{
+  let h=glow(t*2)+grid(t);
+  if(t<4){ // intro
+    if(t<1.6) return h+`<div class="cap" style="top:700px;${pop(t,.1,.4)}${out(t,1.35,.25)}"><div style="font-size:220px">👋</div><div class="h1" style="margin-top:20px">Hey you.</div></div>`;
+    const u=t-1.6; return h+`<div class="cap" style="top:640px;${ap(u,0,.4)}"><div class="h2" style="color:var(--muted)">Welcome to</div></div>
+      <div class="cap" style="top:820px;opacity:${ease((u-.4)/1.6)};transform:scale(${.6+.4*ease((u-.4)/1.6)}) rotate(${(1-ease((u-.4)/1.6))*-25}deg)"><img src="img/logo.png" style="width:520px;height:520px;border-radius:50%;box-shadow:0 0 ${80+60*ease((u-1)/1.4)}px rgba(200,75,255,.6)"></div>`;
+  }
+  if(t<8){ // kinetic words on the beat
+    const W=[['Bookings.',4],['Invoices.',5],['Payments.',6],['<span class="grad">One app.</span>',7]];
+    const [w,t0]=W.filter(x=>t>=x[1]).pop();
+    h+=word(t,t0,w);
+    if(t>=7) h+=`<div class="cap" style="top:1080px;${ap(t,7.15,.3)}"><div class="p" style="color:var(--text)">For anyone who gets booked.</div></div>`;
+    return h+flash(t)+wm();
+  }
+  const S=[
+    [8,'Every booking,<br><span class="grad">in one place.</span>','img/mk-home-all.png',['Clients','Dates','Fees']],
+    [12,'Invoices with your logo.<br><span class="grad">In under a minute.</span>','INV',['Numbered PDF','Sent from your email']],
+    [16,'Always know<br><span class="grad">who still owes you.</span>','img/mk-home-unpaid.png',['Reminders','Pay links']],
+    [20,'Clients book you<br>on <span class="grad">your own link.</span>','BOOK',['Pro & Business']],
+  ];
+  if(t<24){ const [t0,title,src,chips]=S.filter(x=>t>=x[0]).pop(); const u=t-t0;
+    h+=`<div class="cap" style="top:110px;${ap(u,0,.35)}${out(u,3.7,.3)}"><div class="h2" style="font-size:72px">${title}</div></div>`;
+    if(src=='INV') h+=`<div class="abs" style="left:170px;top:${440+(1-ease(u/.5))*300}px;width:740px;opacity:${ease(u/.5)};transform:rotate(${-3+u*.6}deg) scale(${1+.02*beat(t)});box-shadow:0 50px 110px rgba(0,0,0,.6);border-radius:16px;overflow:hidden;${out(u,3.7,.3)}"><img src="img/mk-invoice.png" style="width:100%;display:block"></div>`;
+    else if(src=='BOOK') h+=phone(u,0,290,400,500,'img/book-page.png',`${bump(t,.015)}${out(u,3.7,.3)}`)+`<div class="notif" style="top:${-400+ease((u-1.5)/.35)*740}px;${out(u,3.7,.3)}"><div style="display:flex;align-items:center;gap:22px;font-size:32px;color:#555b70"><img src="img/logo.png" style="width:60px;height:60px;border-radius:50%">ShowFee · now</div><div style="font-size:44px;font-weight:600;margin-top:16px">New booking request</div><div style="font-size:36px;color:#555b70;margin-top:4px">Accept it in one tap</div></div>`;
+    else h+=phone(u,0,290,400,500,src,`${bump(t,.015)}${out(u,3.7,.3)}`);
+    h+=`<div class="abs" style="left:0;right:0;top:1590px;display:flex;justify-content:center;gap:24px;${out(u,3.7,.3)}">`+chips.map((c,k)=>chip(t,t0+.8+k*.4,c)).join('')+`</div>`;
+    return h+wm();
+  }
+  if(t<26.5){ const u=t-24;
+    const P=[['Free','€0','Up to 5 bookings a month','#29c3ff'],['Pro','€9.99/mo','First month free','#7c6bff'],['Business','€19.99/mo','First month free','#c64bff']];
+    return h+`<div class="cap" style="top:200px;${ap(u,0,.3)}"><div class="h1">Start <span class="grad">free.</span></div></div>`+
+      P.map(([n,p,l,c],k)=>`<div class="abs" style="left:110px;right:110px;top:${560+k*330}px;border-radius:44px;background:var(--card);border:3px solid ${c};padding:40px 56px;display:flex;justify-content:space-between;align-items:center;${ap(u,.25+k*.25,.35,80)}"><div><div style="font-size:62px;font-weight:700">${n}</div><div class="p" style="font-size:36px">${l}</div></div><div style="font-size:62px;font-weight:700;color:${c}">${p}</div></div>`).join('')+
+      `<div class="cap" style="top:1620px;font-size:26px;color:#7d87b6">Prices for Malta, incl. VAT.</div>`;
+  }
+  return endcard(t-26.5,'Free on Google Play');}},
+};
+const dur=n=>typeof R[n].d=='function'?R[n].d():R[n].d;
+window.NAMES=Object.keys(R); window.DUR=()=>Object.fromEntries(NAMES.map(n=>[n,dur(n)]));
+window.render=(n,t)=>{const d=dur(n);S.innerHTML=R[n].f(t);S.style.opacity=Math.min(1,.15+t/.3);};
+</script></body></html>
