@@ -9,6 +9,6 @@ Source for the campaign images and reels.
 - `img/` and `frames/` are not stored here (large); recreate them by re-running the capture.
 
 ## Welcome advert (paid ad)
-- `welcome.html` scene, `PAGE=welcome.html node rwelcome.js video welcome`
+- `welcome.html` 30s version, `welcome-long.html` 60s silent version (current): `PAGE=welcome-long.html node rwelcome.js video welcome`
 - `python3 music.py 30 welcome-music.wav` makes the original music (synthesised, owned by ShowFee)
 - then mux: `ffmpeg -i reels/welcome.mp4 -i welcome-music.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest welcome-ad.mp4`
